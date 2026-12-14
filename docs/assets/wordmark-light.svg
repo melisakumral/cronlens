@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="88" viewBox="0 0 360 88" role="img" aria-label="cronlens">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5aa9e6"/>
+      <stop offset=".55" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#ff4d3d"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(44 44)">
+    <circle r="30" fill="none" stroke="url(#g)" stroke-width="8" stroke-dasharray="132 14 26 14"/>
+    <path d="M0 0V-20" stroke="#141a3a" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M0 0l14 8" stroke="#ffb347" stroke-width="5.5" stroke-linecap="round"/>
+    <circle r="5" fill="#141a3a"/>
+  </g>
+  <text x="92" y="58" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="600" letter-spacing="-1" fill="#141a3a">cron<tspan fill="#f59a2c" font-weight="700">lens</tspan></text>
+</svg>
