@@ -38,7 +38,7 @@ func runServe(args []string, stdout, stderr io.Writer) error {
 	fs := newFlagSet("serve", stderr)
 	c.bind(fs, false)
 	addr := fs.String("addr", "127.0.0.1:7878", "listen address")
-	token := fs.String("token", "", "access token (default: random, printed at start)")
+	token := fs.String("token", os.Getenv("CRONLENS_TOKEN"), "access token (default: $CRONLENS_TOKEN, else random and printed at start)")
 	allowRemote := fs.Bool("allow-remote", false, "allow listening on a non-loopback address")
 	level := fs.String("log-level", "info", "log level: debug, info, warn, error")
 	asJSON := fs.Bool("log-json", false, "write logs as JSON")
