@@ -314,7 +314,7 @@
     $('#kpis').innerHTML = `
       <article class="card kpi"><i class="glow" style="background:#6fb6ff"></i><span class="label">Scheduled jobs</span>
         <span class="value">${s.valid}<small>/ ${s.jobs}</small></span>${donut([{ v: Math.max(0, ok), c: '#4fd6a8' }, { v: s.warnings, c: '#ffb347' }, { v: s.errors, c: '#ff4d5e' }])}
-        <span class="sub"><b>${s.warnings}</b> warnings · <b>${s.errors}</b> errors</span></article>
+        <span class="sub"><b>${s.warnings}</b> warning${s.warnings === 1 ? "" : "s"} · <b>${s.errors}</b> error${s.errors === 1 ? "" : "s"}</span></article>
       <article class="card kpi"><i class="glow" style="background:#ffb347"></i><span class="label">Runs today</span>
         <span class="value">${s.runsToday}</span>${spark(S.hours.map((h) => h.runs), '#ffb347')}
         <span class="sub">across <b>${S.jobs.filter((j) => j.runsToday > 0).length}</b> jobs</span></article>
