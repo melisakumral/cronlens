@@ -7,7 +7,7 @@ COPY internal ./internal
 ARG VERSION=dev
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/cronlens ./cmd/cronlens
 
-FROM alpine:3.21
+FROM alpine:3.25
 RUN adduser -D -H -u 10001 cronlens
 COPY --from=build /out/cronlens /usr/local/bin/cronlens
 COPY testdata/crontab /etc/cronlens/crontab
