@@ -23,7 +23,7 @@ import (
 )
 
 // TokenHeader carries the access token on API requests.
-const TokenHeader = "X-Cronlens-Token"
+const TokenHeader = "X-Cronlens-Token" // #nosec G101 -- a header name, not a secret
 
 // Config configures a Server.
 type Config struct {
