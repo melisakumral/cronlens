@@ -1,0 +1,8 @@
+/bin/
+/dist/
+/cronlens
+/cronlens.exe
+*.test
+*.out
+coverage.*
+.DS_Store
