@@ -18,7 +18,7 @@ a reply within a week.
 - Every API request needs the access token (header `X-Cronlens-Token`,
   `Authorization: Bearer`, or the `token` query parameter used by the event
   stream). Tokens are compared in constant time. A random 128-bit token is
-  generated when none is given.
+  created when none is given.
 - The dashboard is read-only: it never runs or edits crontab entries.
 - Responses carry `Cache-Control: no-cache`, a restrictive
   Content-Security-Policy and `X-Frame-Options: DENY`.

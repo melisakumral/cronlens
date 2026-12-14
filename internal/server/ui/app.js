@@ -97,7 +97,7 @@
   async function refresh() {
     try {
       S = await api('/api/state');
-      skew = Date.parse(S.generated) - Date.now();
+      skew = Date.parse(S.asOf) - Date.now();
       render();
     } catch (e) {
       showBanner(e instanceof AuthError

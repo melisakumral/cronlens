@@ -49,7 +49,7 @@ type Summary struct {
 // State is everything the dashboard renders, rebuilt on each request.
 type State struct {
 	Version   int                    `json:"version"`
-	Generated time.Time              `json:"generated"`
+	AsOf      time.Time              `json:"asOf"`
 	Day       string                 `json:"day"`
 	Zone      string                 `json:"zone"`
 	Offset    int                    `json:"offset"` // seconds east of UTC
@@ -74,7 +74,7 @@ func BuildState(f *crontab.File, now time.Time) State {
 		zone = name
 	}
 	st := State{
-		Generated: now,
+		AsOf:      now,
 		Day:       day.Format("2006-01-02"),
 		Zone:      zone,
 		Offset:    off,

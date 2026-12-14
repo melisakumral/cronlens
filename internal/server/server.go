@@ -28,7 +28,7 @@ const TokenHeader = "X-Cronlens-Token" // #nosec G101 -- a header name, not a se
 // Config configures a Server.
 type Config struct {
 	Addr        string
-	Token       string // generated when empty
+	Token       string // random when empty
 	AllowRemote bool
 	// Load reads the crontab. It is called at start and whenever the
 	// watched file changes.
