@@ -142,3 +142,11 @@ func TestWeekGridAndCalendar(t *testing.T) {
 		t.Errorf("new year = %+v", cal[17])
 	}
 }
+
+func TestHeatOver(t *testing.T) {
+	jobs := []crontab.Job{job("weekly", "0 8 * * MON", 30*time.Minute), job("daily", "0 8 * * *", 10*time.Minute)}
+	h := HeatOver(jobs, day, 7)
+	if h[8].Runs != 8 || h[8].Load != 30+70 || len(h[8].Jobs) != 2 {
+		t.Errorf("08:00 over a week = %+v", h[8])
+	}
+}
