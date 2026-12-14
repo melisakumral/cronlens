@@ -1,0 +1,87 @@
+# Demo crontab for app01.example.com
+# Annotate a job with "# cronlens: name=<id> duration=<go duration>" to name
+# it and declare how long it usually runs.
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+MAILTO=ops@example.com
+
+# --- Backups ---------------------------------------------------------------
+
+# Nightly PostgreSQL dump to object storage
+# cronlens: name=db-backup duration=40m
+0 3 * * * /opt/backup/pg_dump.sh --target s3://backups.example.com/db
+
+# Incremental rsync of uploaded files
+# cronlens: name=files-backup duration=55m
+30 2 * * * /opt/backup/rsync-files.sh /srv/uploads backup.example.com:/vault
+
+# Quarterly cold archive of last quarter's backups
+# cronlens: name=quarterly-archive duration=2h
+0 2 1 1,4,7,10 * /opt/backup/archive.sh --quarter last
+
+# --- Maintenance -----------------------------------------------------------
+
+# Rotate application and nginx logs
+# cronlens: name=log-rotate duration=6m
+0 3 * * * /usr/sbin/logrotate /etc/logrotate.conf
+
+# Purge expired entries from the page cache
+# cronlens: name=cache-purge duration=2m
+*/15 * * * * /usr/local/bin/cache-purge --older-than 1h
+
+# Remove stale temp files
+# cronlens: name=tmp-cleanup duration=4m
+@daily find /tmp -type f -mtime +3 -delete
+
+# Rebuild the search index on Sunday night
+# cronlens: name=search-reindex duration=90m
+0 1 * * 0 /opt/search/reindex --full
+
+# Pull partner feeds through the night
+# cronlens: name=feed-sync duration=3m
+*/7 0-5 * * * /opt/feeds/sync.sh https://feeds.example.com/partners
+
+# Renew TLS certificates twice a month
+# cronlens: name=cert-renew duration=3m
+0 6 1,15 * * certbot renew --quiet
+
+# --- Reports ---------------------------------------------------------------
+
+# Weekly KPI report to the team
+# cronlens: name=weekly-report duration=20m
+0 8 * * MON /opt/reports/weekly.sh --mail team@example.com
+
+# Daily sales digest on working days
+# cronlens: name=sales-digest duration=12m
+30 7 * * 1-5 /opt/reports/sales.sh --since yesterday
+
+# Monthly invoices
+# cronlens: name=monthly-invoices duration=25m
+0 4 1 * * /opt/billing/invoices.sh --month previous
+
+# Payroll reminder: on the 1st OR on any Friday
+# cronlens: name=payroll-reminder duration=1m
+0 9 1 * 5 /opt/hr/remind.sh payroll
+
+# --- Monitoring ------------------------------------------------------------
+
+# Health check during business hours
+# cronlens: name=queue-health duration=1m
+*/5 9-18 * * 1-5 /opt/monitor/queue-health.sh
+
+# Roll up hourly metrics
+# cronlens: name=metrics-rollup duration=8m
+@hourly /opt/metrics/rollup.sh
+
+# Leap-day audit of yearly retention counters
+# cronlens: name=leap-audit duration=10m
+0 12 29 2 * /opt/audit/leap-day.sh
+
+# Reconcile billing at the end of February (this date never exists)
+# cronlens: name=feb-reconcile duration=15m
+0 0 31 2 * /opt/billing/reconcile.sh
+
+# Start the metrics agent after boot
+# cronlens: name=agent-start
+@reboot /opt/agent/start.sh
