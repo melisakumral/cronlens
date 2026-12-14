@@ -181,7 +181,9 @@ func TestReloadOnChangeAndEvents(t *testing.T) {
 	go func() { done <- s.Serve(ctx, ln) }()
 	defer func() {
 		cancel()
-		<-done
+		if err := <-done; err != nil {
+			t.Errorf("serve: %v", err)
+		}
 	}()
 
 	req, _ := http.NewRequest("GET", "http://"+ln.Addr().String()+"/api/events?token=secret", nil)

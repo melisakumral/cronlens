@@ -136,7 +136,9 @@ func TestServe(t *testing.T) {
 	defer func() { serveListening = func(string) {} }()
 	done := make(chan int, 1)
 	var out bytes.Buffer
-	go func() { done <- run([]string{"serve", "-f", demo, "-addr", "127.0.0.1:0", "-token", "t0k", "-log-level", "error"}, &out, io.Discard) }()
+	go func() {
+		done <- run([]string{"serve", "-f", demo, "-addr", "127.0.0.1:0", "-token", "t0k", "-log-level", "error"}, &out, io.Discard)
+	}()
 	addr := <-addrc
 	resp, err := http.Get("http://" + addr + "/api/state?token=t0k")
 	if err != nil {
