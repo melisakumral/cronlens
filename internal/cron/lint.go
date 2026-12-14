@@ -35,7 +35,7 @@ func Lint(s *Schedule) []Issue {
 	if s.Reboot {
 		return []Issue{{SevInfo, "reboot", "runs once at system startup and has no clock schedule"}}
 	}
-	var out []Issue
+	out := []Issue{}
 	out = append(out, lintDays(s)...)
 	out = append(out, lintSteps(s)...)
 	if !s.DomStar && !s.DowStar {
@@ -113,7 +113,7 @@ func monthList(s *Schedule) string {
 // lintSteps flags "*/n" steps that do not divide the field evenly, which
 // produce a short gap where the cycle restarts.
 func lintSteps(s *Schedule) []Issue {
-	var out []Issue
+	out := []Issue{}
 	for _, c := range []struct {
 		f    Field
 		size int
