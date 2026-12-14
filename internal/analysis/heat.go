@@ -101,3 +101,29 @@ func BusiestHours(hours []Hour, n int) []Hour {
 	}
 	return sorted
 }
+
+// HeatOver sums HourHeat over days consecutive days starting at from.
+func HeatOver(jobs []crontab.Job, from time.Time, days int) []Hour {
+	total := HourHeat(jobs, from)
+	for i := 1; i < days; i++ {
+		for h, v := range HourHeat(jobs, Day(from).AddDate(0, 0, i)) {
+			total[h].Runs += v.Runs
+			total[h].Load += v.Load
+			for _, id := range v.Jobs {
+				if !contains(total[h].Jobs, id) {
+					total[h].Jobs = append(total[h].Jobs, id)
+				}
+			}
+		}
+	}
+	return total
+}
+
+func contains(list []string, s string) bool {
+	for _, v := range list {
+		if v == s {
+			return true
+		}
+	}
+	return false
+}
