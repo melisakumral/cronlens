@@ -48,22 +48,22 @@ type Summary struct {
 
 // State is everything the dashboard renders, rebuilt on each request.
 type State struct {
-	Version   int                    `json:"version"`
-	AsOf      time.Time              `json:"asOf"`
-	Day       string                 `json:"day"`
-	Zone      string                 `json:"zone"`
-	Offset    int                    `json:"offset"` // seconds east of UTC
-	Source    string                 `json:"source"`
-	Error     string                 `json:"error,omitempty"`
-	Summary   Summary                `json:"summary"`
-	Jobs      []JobView              `json:"jobs"`
-	Vars      []crontab.Var          `json:"vars"`
-	Hours     []analysis.Hour        `json:"hours"`
-	Today     []analysis.Run         `json:"today"`
-	Upcoming  []analysis.Run         `json:"upcoming"`
-	Overlaps  analysis.Report        `json:"overlaps"`
-	Calendar  []analysis.CalendarDay `json:"calendar"`
-	CalStart  string                 `json:"calendarStart"`
+	Version  int                    `json:"version"`
+	AsOf     time.Time              `json:"asOf"`
+	Day      string                 `json:"day"`
+	Zone     string                 `json:"zone"`
+	Offset   int                    `json:"offset"` // seconds east of UTC
+	Source   string                 `json:"source"`
+	Error    string                 `json:"error,omitempty"`
+	Summary  Summary                `json:"summary"`
+	Jobs     []JobView              `json:"jobs"`
+	Vars     []crontab.Var          `json:"vars"`
+	Hours    []analysis.Hour        `json:"hours"`
+	Today    []analysis.Run         `json:"today"`
+	Upcoming []analysis.Run         `json:"upcoming"`
+	Overlaps analysis.Report        `json:"overlaps"`
+	Calendar []analysis.CalendarDay `json:"calendar"`
+	CalStart string                 `json:"calendarStart"`
 }
 
 // BuildState derives the dashboard state from a crontab at time now.
@@ -74,13 +74,13 @@ func BuildState(f *crontab.File, now time.Time) State {
 		zone = name
 	}
 	st := State{
-		AsOf:      now,
-		Day:       day.Format("2006-01-02"),
-		Zone:      zone,
-		Offset:    off,
-		Source:    f.Path,
-		Jobs:      []JobView{},
-		Vars:      f.Vars,
+		AsOf:   now,
+		Day:    day.Format("2006-01-02"),
+		Zone:   zone,
+		Offset: off,
+		Source: f.Path,
+		Jobs:   []JobView{},
+		Vars:   f.Vars,
 	}
 	if st.Vars == nil {
 		st.Vars = []crontab.Var{}
