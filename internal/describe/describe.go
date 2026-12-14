@@ -32,6 +32,9 @@ func Describe(s *cron.Schedule) string {
 	}
 	day := dayPhrase(s)
 	month := monthPhrase(s)
+	if d, ok := calendarDate(s); ok {
+		day, month = d, ""
+	}
 	if times, ok := clockTimes(s); ok {
 		lead := "Every day"
 		if day != "" {
@@ -226,6 +229,17 @@ func contiguous(days []int) bool {
 }
 
 func weekday(d int) string { return time.Weekday(d % 7).String() }
+
+// calendarDate phrases a single month with explicit days as a date, such
+// as "on February 29", which also makes impossible dates easy to spot.
+func calendarDate(s *cron.Schedule) (string, bool) {
+	days, ok := singles(s.Parts[cron.DayOfMonth])
+	months, ok2 := singles(s.Parts[cron.Month])
+	if !ok || !ok2 || len(months) != 1 || !s.DowStar || len(days) > 3 {
+		return "", false
+	}
+	return "on " + cron.MonthName(months[0]) + " " + join(ints(days)), true
+}
 
 func monthPhrase(s *cron.Schedule) string {
 	if s.Bits[cron.Month] == 0x1ffe {
