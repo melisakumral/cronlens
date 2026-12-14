@@ -55,8 +55,12 @@ func Overlaps(jobs []crontab.Job, from, to time.Time) Report {
 			}
 		}
 	}
+	rank := map[string]int{"high": 3, "medium": 2, "low": 1}
 	sort.SliceStable(rep.Pairs, func(a, b int) bool {
 		pa, pb := rep.Pairs[a], rep.Pairs[b]
+		if rank[pa.Severity] != rank[pb.Severity] {
+			return rank[pa.Severity] > rank[pb.Severity]
+		}
 		if pa.Total != pb.Total {
 			return pa.Total > pb.Total
 		}
