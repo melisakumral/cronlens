@@ -70,6 +70,9 @@ type State struct {
 func BuildState(f *crontab.File, now time.Time) State {
 	day := analysis.Day(now)
 	zone, off := now.Zone()
+	if name := now.Location().String(); name != "Local" && name != "" {
+		zone = name
+	}
 	st := State{
 		Generated: now,
 		Day:       day.Format("2006-01-02"),
