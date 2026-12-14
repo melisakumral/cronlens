@@ -25,8 +25,12 @@ func runOverlap(args []string, stdout, stderr io.Writer) error {
 	window := fs.Duration("window", 7*24*time.Hour, "how far ahead to look")
 	top := fs.Int("top", 5, "number of busiest hours to list (0 to hide)")
 	failOn := fs.String("fail-on", "", "exit with status 4 if a pair reaches this severity (low, medium, high)")
-	if err := fs.Parse(args); err != nil {
+	pos, err := parseArgs(fs, args)
+	if err != nil {
 		return err
+	}
+	if c.file == "" && len(pos) == 1 {
+		c.file = pos[0]
 	}
 	if c.file == "" {
 		return errors.New("-f <crontab> is required")

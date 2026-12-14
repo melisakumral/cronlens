@@ -74,9 +74,9 @@ func usage(w io.Writer) {
 	}
 	sort.Strings(names)
 	for _, n := range names {
-		_, _ = fmt.Fprintf(w, "  cronlens %-40s %s\n", commands[n].usage, commands[n].summary)
+		_, _ = fmt.Fprintf(w, "  cronlens %-44s %s\n", commands[n].usage, commands[n].summary)
 	}
-	_, _ = fmt.Fprintf(w, "  cronlens %-40s %s\n", "version", "print the version")
+	_, _ = fmt.Fprintf(w, "  cronlens %-44s %s\n", "version", "print the version")
 	_, _ = fmt.Fprintln(w)
 	_, _ = fmt.Fprintln(w, "Run 'cronlens <command> -h' for the flags of a command.")
 }

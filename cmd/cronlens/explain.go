@@ -25,7 +25,8 @@ func runExplain(args []string, stdout, stderr io.Writer) error {
 	fs := newFlagSet("explain", stderr)
 	c.bind(fs, true)
 	strict := fs.Bool("strict", false, "exit with status 3 when a schedule never runs or does not parse")
-	if err := fs.Parse(args); err != nil {
+	pos, err := parseArgs(fs, args)
+	if err != nil {
 		return err
 	}
 	format, err := c.outFormat()
@@ -51,8 +52,8 @@ func runExplain(args []string, stdout, stderr io.Writer) error {
 			}
 			rows = append(rows, row)
 		}
-	case fs.NArg() > 0:
-		for _, expr := range expressions(fs.Args()) {
+	case len(pos) > 0:
+		for _, expr := range expressions(pos) {
 			row := report.ExplainRow{Expr: expr, Issues: []cron.Issue{}}
 			if s, err := cron.Parse(expr); err != nil {
 				row.Error = err.Error()

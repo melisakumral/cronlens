@@ -27,7 +27,8 @@ func runNext(args []string, stdout, stderr io.Writer) error {
 	c.bind(fs, true)
 	n := fs.Int("n", 20, "number of runs to list")
 	jobID := fs.String("job", "", "with -f, only this job")
-	if err := fs.Parse(args); err != nil {
+	pos, err := parseArgs(fs, args)
+	if err != nil {
 		return err
 	}
 	if *n < 1 || *n > 10000 {
@@ -59,7 +60,7 @@ func runNext(args []string, stdout, stderr io.Writer) error {
 			rows = append(rows, report.NextRow{Time: r.Start, Job: r.JobID, Expr: expr[r.JobID]})
 		}
 	} else {
-		exprs := expressions(fs.Args())
+		exprs := expressions(pos)
 		if len(exprs) != 1 {
 			return errors.New("give exactly one expression (quote it) or -f <crontab>")
 		}
